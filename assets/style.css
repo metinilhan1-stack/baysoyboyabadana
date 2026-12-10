@@ -83,3 +83,51 @@ textarea { resize: vertical; }
 }
 .contact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-weight: 650; }
 #result .button { margin-bottom: 6px; }
+
+.hero { padding-block: clamp(24px,5vw,72px); }
+.hero-copy > p:not(.eyebrow) { max-width: 42ch; font-size: 1.08rem; }
+.hero h1 { font-weight: 500; }
+.hero h1 em { color: #895033; }
+.hero figure { padding: 0; border: 0; overflow: hidden; border-radius: 100px 18px 18px 18px; }
+.hero img { border-radius: 0; }
+#ekibimiz { color: #fff9ed; background: #244537; }
+#ekibimiz p { color: #e1e9dd; }
+#ekibimiz .button { color: #244537; background: #f6eddd; }
+#ekibimiz .section { padding-block: clamp(28px,4vw,54px); }
+.cards article { display: flex; flex-direction: column; overflow: hidden; }
+.service-link { align-self: flex-start; margin-top: auto; padding: 10px 0; color: var(--accent); font-weight: 700; text-underline-offset: 4px; }
+.service-art { position: relative; height: 124px; margin: -23px -23px 8px; overflow: hidden; background: #d0ddce; }
+.service-art i, .service-art b { position: absolute; left: 50%; top: 50%; display: block; }
+.roller i { width: 100px; height: 37px; margin: -28px -55px; border-radius: 9px; background: repeating-linear-gradient(90deg,#496c54 0 2px,#54765c 2px 5px); rotate: -8deg; }
+.roller b { width: 52px; height: 26px; border: 4px solid #45534c; border-left: 0; border-top: 0; border-radius: 0 5px 5px 0; rotate: -8deg; }
+.roller b::after { content: ''; position: absolute; top: 20px; width: 14px; height: 28px; background: #92684e; border-radius: 4px; }
+.plaster { background: #ead3bd; }
+.plaster i { width: 106px; height: 50px; background: linear-gradient(155deg,#fff7ea,#a7ada7); border-radius: 4px; transform: translate(-50%,-35%) skew(-23deg) rotate(-10deg); box-shadow: 0 3px #777c72; }
+.plaster b { width: 60px; height: 17px; background: #865b42; border-radius: 8px; transform: translate(-48%,-85%) rotate(-10deg); box-shadow: 0 6px #5d5e51; }
+.palette { background: #efe4ca; }
+.palette i, .palette b { width: 46px; height: 93px; transform-origin: 50% 85%; border: 4px solid #fffbec; border-radius: 5px; background: linear-gradient(#b67151 32%,#d9a88a 32% 64%,#f3dfc6 64%); transform: translate(-50%,-50%) rotate(-25deg); }
+.palette b { transform: translate(-50%,-50%) rotate(16deg); background: linear-gradient(#456653 32%,#90a491 32% 64%,#dce5d2 64%); }
+@media (max-width: 720px) {
+  .hero figure { border-radius: 56px 12px 12px; }
+  .hero img { height: clamp(220px,64vw,330px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy, .hero figure { animation: arrive .55s ease-out both; }
+  .hero figure { animation-delay: .09s; }
+  .button, .cards article { transition: transform .2s ease, box-shadow .2s ease; }
+  @media (hover: hover) {
+    .cards article:hover { transform: translateY(-4px); box-shadow: 0 12px 30px #283c2e12; }
+    .button:hover { transform: translateY(-2px); }
+  }
+  @keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+
+.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tiles { background-color: #85a49a; background-image: linear-gradient(90deg, #f5f2dc 2px, transparent 2px), linear-gradient(#f5f2dc 2px, transparent 2px), linear-gradient(45deg, #527a73 25%, transparent 25%, transparent 75%, #527a73 75%); background-size: 42px 42px; background-position: center; }
+body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+html { scroll-padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+.contact-dock { position: fixed; inset: auto 0 0; z-index: 10; display: flex; justify-content: center; gap: 10px; padding: 9px 14px calc(9px + env(safe-area-inset-bottom)); background: #fffdf6; border-top: 1px solid var(--line); box-shadow: 0 -4px 18px #25362d12; }
+.contact-dock a { flex: 1; max-width: 240px; min-height: 46px; display: grid; place-items: center; text-align: center; border: 1px solid var(--accent); border-radius: 10px; color: var(--accent); font-weight: 700; text-decoration: none; }
+.contact-dock a:last-child { background: var(--accent); color: white; }
+.contact-dock a:hover { text-decoration: underline; }
+@media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
