@@ -26,8 +26,6 @@ jobs:
           mkdir _site
           cp index.html .nojekyll _site/
           cp -R assets _site/
-          base64 --decode _site/assets/paylasim.jpg.b64 > _site/assets/paylasim.jpg
-          rm _site/assets/paylasim.jpg.b64
       - uses: actions/upload-pages-artifact@v3
       - uses: actions/deploy-pages@v4
         id: deployment
