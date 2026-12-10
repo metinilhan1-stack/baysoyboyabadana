@@ -55,3 +55,12 @@ document.querySelector("#copy").addEventListener("click", async () => {
     status.textContent = "Metin seçildi. Cihazınızın kopyalama komutunu kullanabilirsiniz.";
   }
 });
+
+document.querySelectorAll("[data-district]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const districtField = form.elements.namedItem("district");
+    districtField.value = link.textContent.trim();
+    districtField.setCustomValidity("");
+    result.hidden = true;
+  });
+});
